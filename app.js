@@ -42,8 +42,8 @@ const src = p => `assets/${p.img}.webp`;
 // dimensioni reali dei modelli 3D (altezza in cm, rapporto larghezza/altezza del riquadro)
 const DIM = { castagnella: [8.7, .9], miele: [8.7, .9], propoli: [8.4, .5], dopobarba: [13.7, .5], maschera: [5.55, 1.33], artiglio: [5.55, 1.33], calendula: [5.55, 1.33], polline: [5.55, 1.33], teatree: [5.55, 1.33] };
 const hp = id => Math.round(45 + 55 * DIM[id][0] / 13.7);
-const jarBox = (p, extra = '', style = '') => `<div class="jarbox" data-jar="${p.id}" ${extra} style="height:${hp(p.id)}%;aspect-ratio:${DIM[p.id][1]};${style}" role="img" aria-label="${p.name}, modello 3D"><img class="jar-fallback" src="${src(p)}" alt=""></div>`;
-const snapSrc = p => (window.MDFJars && MDFJars.snap(p.id)) || src(p);
+const jarBox = (p, extra = '', style = '') => `<div class="jarbox" data-jar="${p.id}" ${extra} style="height:${hp(p.id)}%;aspect-ratio:${DIM[p.id][1]};${style}" role="img" aria-label="${p.name}, modello 3D"></div>`;
+const snapSrc = p => (window.MDFJars && MDFJars.snap(p.id)) || 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 /* ================= lenis ================= */
 let lenis = null;
@@ -215,7 +215,7 @@ function gridIn() {
 /* ================= prodotto ================= */
 function renderProduct(id) {
   const p = byId(id) || P[0];
-  $('#pdp').innerHTML = `<div class="pdp-stage"><img class="eng" src="assets/inc-insegna.webp" alt=""><div class="float-wrap"><div class="float" data-jar="${p.id}" data-drag data-speed=".22" data-angle="-.5" data-pad="1.13" style="height:${Math.round(hp(p.id) * .78)}%;aspect-ratio:${DIM[p.id][1]}" role="img" aria-label="${p.name}: trascina per ruotarlo"><img class="jar-fallback" src="${src(p)}" alt=""></div></div><div class="hint"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M4 10h26M4 10l5-5M4 10l5 5M30 10l-5-5M30 10l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Trascina per girarlo a 360°</div></div>
+  $('#pdp').innerHTML = `<div class="pdp-stage"><a class="pdp-close" href="#bottega" data-go="bottega" aria-label="Chiudi il prodotto e torna allo shop"><svg aria-hidden="true"><use href="#i-x"/></svg></a><img class="eng" src="assets/inc-insegna.webp" alt=""><div class="float-wrap"><div class="float" data-jar="${p.id}" data-drag data-speed=".22" data-angle="-.5" data-pad="1.13" style="height:${Math.round(hp(p.id) * .78)}%;aspect-ratio:${DIM[p.id][1]}" role="img" aria-label="${p.name}: trascina per ruotarlo"></div></div><div class="hint"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M4 10h26M4 10l5-5M4 10l5 5M30 10l-5-5M30 10l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Trascina per girarlo a 360°</div></div>
   <div class="pdp-info">
     <div class="crumbs"><a href="#bottega" data-go="bottega">Bottega</a><svg><use href="#i-chev"/></svg><span>${catName(p.cat)}</span><svg><use href="#i-chev"/></svg><span>${p.name}</span></div>
     <h1>${p.name}</h1>${tags()}
@@ -337,7 +337,7 @@ function addToCart(id, q, fromImg) {
   const r = fromImg.getBoundingClientRect(), t = badge.getBoundingClientRect();
   let cl;
   if (document.documentElement.classList.contains('jars-on')) { cl = document.createElement('div'); cl.dataset.jar = id; cl.dataset.speed = '9'; cl.dataset.pad = '1.04'; }
-  else { cl = document.createElement('img'); cl.src = src(byId(id)); }
+  else { return done(); }
   Object.assign(cl.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', zIndex: 99, pointerEvents: 'none', margin: 0, objectFit: 'contain' });
   document.body.appendChild(cl);
   const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2);
@@ -365,7 +365,7 @@ function closeModal() {
 }
 function quickView(id) {
   const p = byId(id); if (!p) return;
-  openModal(`<div class="qv-stage"><img class="eng" src="assets/inc-insegna.webp" alt=""><div class="qv-jarwrap"><div class="qv-jar" id="qvJar" data-jar="${p.id}" data-drag data-speed=".3" data-angle="-.4" data-pad="1.12" style="aspect-ratio:${DIM[p.id][1]};height:${Math.round(hp(p.id) * .8)}%" role="img" aria-label="${p.name}: trascina per ruotarlo"><img class="jar-fallback" src="${src(p)}" alt=""></div></div>
+  openModal(`<div class="qv-stage"><img class="eng" src="assets/inc-insegna.webp" alt=""><div class="qv-jarwrap"><div class="qv-jar" id="qvJar" data-jar="${p.id}" data-drag data-speed=".3" data-angle="-.4" data-pad="1.12" style="aspect-ratio:${DIM[p.id][1]};height:${Math.round(hp(p.id) * .8)}%" role="img" aria-label="${p.name}: trascina per ruotarlo"></div></div>
     <div class="hint"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M4 10h26M4 10l5-5M4 10l5 5M30 10l-5-5M30 10l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Trascina per girarlo</div></div>
     <div class="qv-info">
       <div class="qv-scroll"><div class="crumbs"><span>${catName(p.cat)}</span></div>${flag(p)}<h2>${p.name}</h2>${tags()}

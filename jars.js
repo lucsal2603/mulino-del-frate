@@ -444,6 +444,8 @@ function render() {
     c2.drawImage(gl, 0, gl.height - vh * pr, vw * pr, vh * pr, 0, 0, cw, ch);
   }
 }
+// niente menu contestuale (tenendo premuto) sui prodotti 3D
+addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-jar]')) e.preventDefault(); }, { capture: true });
 function bindDrag(el, st) {
   if (!el.hasAttribute('data-drag')) return;
   let lx = 0, lt = 0;
